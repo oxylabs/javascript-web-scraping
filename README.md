@@ -10,6 +10,33 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
+- [What is JavaScript web scraping?](#what-is-javascript-web-scraping)
+- [Required software](#required-software)
+- [Set up Node.js project](#set-up-nodejs-project)
+- [Installing Node.js packages](#installing-nodejs-packages)
+- [JavaScript web scraping – a practical example](#javascript-web-scraping-a-practical-example)
+- [Scraping the genre](#scraping-the-genre)
+- [Scraping book listings](#scraping-book-listings)
+- [Handling pagination](#handling-pagination)
+- [Saving scraped data to CSV](#saving-scraped-data-to-csv)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is JavaScript web scraping?
+
+JavaScript web scraping means collecting public page data from Node.js rather than from Python —
+fetching the HTML with an HTTP client, querying it with a jQuery-like selector API, and writing the
+result out. For a team that already runs Node, it keeps the scraper in one language and one
+deployment.
+
+This tutorial builds that scraper against a practice bookstore: project setup, selectors, a listing
+page, pagination, and a CSV at the end. Axios does the fetching and Cheerio the parsing, which means
+no browser is started — worth knowing, because a page that builds itself in the browser will come
+back empty from this approach.
+
 ## Required software
 There are only two pieces of software that will be needed:
 
@@ -304,4 +331,61 @@ Run this file using Node.js from the terminal:
 node books.js
 ```
 
+## Practical use cases
 
+| Use case | What the Node stack gives you |
+| --- | --- |
+| Catalogue and listing data | Cheerio selectors over fetched HTML |
+| Price and stock snapshots | One field per product, scheduled |
+| Scraping inside an existing Node service | No second runtime or language |
+| Paginated result sets | A loop over the page parameter, as shown above |
+| Feeding a JSON API | Objects straight out of the parser, no conversion |
+| Spreadsheet-ready exports | The CSV step at the end of this guide |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=javascript-web-scraping&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Is JavaScript good for web scraping?
+
+For static HTML, yes — Axios and Cheerio are quick to write and quick to run. For pages rendered in
+the browser you need a headless browser or a rendering API instead.
+
+### Cheerio or Puppeteer?
+
+Cheerio parses HTML you already have; Puppeteer drives a real browser. Cheerio is far lighter, so
+reach for Puppeteer only when the content is not in the fetched HTML.
+
+### Why is my Cheerio selector returning nothing?
+
+Most often the markup never contained it. Log the fetched HTML and search it before changing the
+selector.
+
+### How do I avoid hammering the target?
+
+Space the requests out and stop on errors rather than retrying in a tight loop. Scheduling matters
+more than concurrency for a scraper you want to keep running.
+
+### Can I run this on a schedule?
+
+Yes — cron, a CI schedule or any job runner. The script takes no arguments and writes a CSV, so it
+drops into a scheduled job unchanged.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=javascript-web-scraping&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=javascript-web-scraping&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=javascript-web-scraping&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=javascript-web-scraping&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=javascript-web-scraping&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
